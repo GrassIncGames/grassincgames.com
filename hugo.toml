@@ -1,5 +1,5 @@
 baseURL = "https://grassincgames.com/"
-title = "GrassInc Games"
+title = "Grass Inc Games"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "rss", "section"]
