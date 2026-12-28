@@ -39,6 +39,14 @@
       <p>{{ site.Params.game.description }}</p>
     </section>
 
+    <div class="cast">
+      {{ range $name, $alt := dict "banana" "A sad, rotting banana" "stapler" "An angry stapler, its jaw wide open" }}
+      {{ with resources.Get (printf "img/%s.webp" $name) | fingerprint }}
+      <img class="{{ $name }}" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}">
+      {{ end }}
+      {{ end }}
+    </div>
+
     <address>
       <a id="email" data-user="{{ site.Params.emailUser }}" data-domain="{{ site.Params.emailDomain }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6q1 1 2 0l8-6"/></svg>

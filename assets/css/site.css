@@ -76,7 +76,7 @@ p {
   text-wrap: balance;
 }
 
-section { margin: clamp(2rem, 7vh, 5rem) auto 0; }
+section { margin: clamp(1.5rem, 5vh, 3.5rem) auto 0; }
 
 .label {
   display: flex;
@@ -108,12 +108,28 @@ h2 {
 
 section p:last-child { font-size: clamp(.95rem, 1.3vw, 1.0625rem); }
 
+.cast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  margin-top: clamp(1rem, 3vh, 2rem);
+}
+
+.cast img {
+  height: auto;
+  filter: drop-shadow(0 0 1px #a7b6dc) drop-shadow(0 0 14px #7889b666);
+}
+
+.banana { width: min(10rem, 17vh, 38vw); }
+.stapler { width: min(8.5rem, 14.5vh, 32vw); }
+
 address {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: .75rem;
-  margin-top: clamp(2rem, 6vh, 4rem);
+  margin-top: clamp(1.25rem, 3vh, 2rem);
   font-style: normal;
 }
 
