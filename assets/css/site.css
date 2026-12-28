@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Noto Sans";
-  src: url("../fonts/noto-sans.woff2") format("woff2");
+  src: url("{{ (resources.Get "fonts/noto-sans.woff2" | fingerprint).RelPermalink }}") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -27,7 +27,7 @@ body {
   inset: 0;
   overflow: hidden;
   background:
-    url("../img/stars.svg") center top / 1000px auto repeat,
+    url("{{ (resources.Get "img/stars.svg" | fingerprint).RelPermalink }}") center top / 1000px auto repeat,
     linear-gradient(#0f1424 10%, #141c36 50%, #303966 79%, #6c5681 96%);
 }
 
@@ -37,7 +37,7 @@ body {
   top: 12%;
   width: clamp(2rem, 4vw, 4rem);
   aspect-ratio: 1;
-  background: url("../img/moon.svg") center / contain no-repeat;
+  background: url("{{ (resources.Get "img/moon.svg" | fingerprint).RelPermalink }}") center / contain no-repeat;
   filter: drop-shadow(0 0 18px #ffdf8944);
 }
 
@@ -45,7 +45,7 @@ body {
   position: absolute;
   inset: auto 0 0;
   height: min(42vh, 30vw);
-  background: url("../img/city.svg") center bottom / 100% 100% no-repeat;
+  background: url("{{ (resources.Get "img/city.svg" | fingerprint).RelPermalink }}") center bottom / 100% 100% no-repeat;
 }
 
 main {
