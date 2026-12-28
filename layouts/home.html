@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="theme-color" content="#0f1424">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "studio.png" | absURL }}">
+  <meta property="og:image:alt" content="{{ site.Title }}">
+  {{ $logo := resources.Get "img/grass.svg" | fingerprint }}
+  <link rel="icon" href="{{ $logo.RelPermalink }}" type="image/svg+xml">
+  <link rel="preload" href="{{ "fonts/noto-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  {{ $js := resources.Get "js/contact.js" | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="skyline"></div>
+  </div>
+  <main>
+    <header>
+      <img src="{{ $logo.RelPermalink }}" width="345" height="216" alt="">
+      <h1>{{ site.Title }}</h1>
+      <p>{{ site.Params.description }}</p>
+    </header>
+
+    <section aria-labelledby="game">
+      <p class="label">Currently developing &amp; publishing</p>
+      <h2 id="game">{{ site.Params.game.title }}</h2>
+      <p>{{ site.Params.game.description }}</p>
+    </section>
+
+    <address>
+      <a id="email" data-user="{{ site.Params.emailUser }}" data-domain="{{ site.Params.emailDomain }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6q1 1 2 0l8-6"/></svg>
+        <span>{{ site.Params.emailUser }} [at] {{ site.Params.emailDomain }}</span>
+      </a>
+      <a href="tel:{{ replace site.Params.phone " " "" }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h3l2 6-2.5 2.5a15 15 0 0 0 6 6L16 14l6 2v3a3 3 0 0 1-3 3C10 22 2 14 2 5a3 3 0 0 1 3-3Z"/></svg>
+        {{ site.Params.phone }}
+      </a>
+    </address>
+  </main>
+  <footer>© {{ now.Year }} {{ site.Title }}</footer>
+</body>
+</html>

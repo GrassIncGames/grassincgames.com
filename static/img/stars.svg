@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360" shape-rendering="crispEdges">
+  <defs>
+    <path id="spark" d="M-1-3h1v2h2v1H0v2h-1V0h-2v-1h2Z"/>
+    <path id="dust" d="M14 54h1v1h-1zM33 8h1v1h-1zM156 48h1v1h-1zM76 22h1v1h-1zM126 12h1v1h-1zM24 128h1v1h-1zM81 148h1v1h-1zM112 98h1v1h-1zM44 76h1v1h-1zM170 100h1v1h-1zM92 68h1v1h-1zM13 163h1v1h-1zM142 158h1v1h-1zM61 111h1v1h-1zM164 131h1v1h-1z"/>
+  </defs>
+  <g fill="#a2baff" opacity=".48">
+    <use href="#dust"/><use href="#dust" x="146" y="185"/>
+    <use href="#dust" x="319" y="26"/><use href="#dust" x="310" y="192"/>
+    <use href="#dust" x="-29" y="171"/><use href="#dust" x="155" y="-75"/>
+  </g>
+  <g fill="#cfdeff" opacity=".8">
+    <use href="#spark" x="67" y="84"/><use href="#spark" x="424" y="152"/>
+    <use href="#spark" x="339" y="46"/><use href="#spark" x="107" y="245"/>
+    <use href="#spark" x="19" y="267"/><use href="#spark" x="476" y="53"/>
+  </g>
+  <g fill="#ffe3a2">
+    <use href="#spark" x="150" y="36"/><use href="#spark" x="389" y="233"/>
+    <use href="#spark" x="23" y="192"/><use href="#spark" x="466" y="293"/>
+  </g>
+</svg>

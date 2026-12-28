@@ -1,0 +1,15 @@
+baseURL = "https://grassincgames.com/"
+title = "GrassInc Games"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss", "section"]
+
+[params]
+  description = "Independent game development & publishing studio."
+  phone = "+48 32 500 03 85"
+  emailUser = "hello"
+  emailDomain = "grassincgames.com"
+
+[params.game]
+  title = "Fruits of Labor"
+  description = "Work yourself to death. Literally."

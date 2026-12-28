@@ -1,0 +1,165 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("../fonts/noto-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #0f1424;
+  color: #fff;
+  text-align: center;
+  font: 400 1rem/1.5 "Noto Sans", sans-serif;
+}
+
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    url("../img/stars.svg") center top / 1000px auto repeat,
+    linear-gradient(#0f1424 10%, #141c36 50%, #303966 79%, #6c5681 96%);
+}
+
+.moon {
+  position: absolute;
+  right: 12%;
+  top: 12%;
+  width: clamp(2rem, 4vw, 4rem);
+  aspect-ratio: 1;
+  background: url("../img/moon.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 18px #ffdf8944);
+}
+
+.skyline {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(42vh, 30vw);
+  background: url("../img/city.svg") center bottom / 100% 100% no-repeat;
+}
+
+main {
+  align-self: center;
+  padding: clamp(2rem, 6vh, 5rem) 1rem 2rem;
+}
+
+header img {
+  width: clamp(7rem, 18vh, 12rem);
+  height: auto;
+  display: block;
+  margin: 0 auto clamp(.75rem, 2vh, 1.4rem);
+}
+
+h1, h2, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2rem, 9.5vw, 5.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+
+p {
+  color: #ced4e6;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  margin-top: .65rem;
+  text-wrap: balance;
+}
+
+section { margin: clamp(2rem, 7vh, 5rem) auto 0; }
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: clamp(.625rem, 1vw, .75rem);
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #a7b6dc;
+}
+
+.label::before, .label::after {
+  content: "";
+  width: min(8vw, 4rem);
+  height: 1px;
+  background: #7889b677;
+}
+
+h2 {
+  margin-top: .6rem;
+  color: #ffda80;
+  font-weight: 800;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+section p:last-child { font-size: clamp(.95rem, 1.3vw, 1.0625rem); }
+
+address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: clamp(2rem, 6vh, 4rem);
+  font-style: normal;
+}
+
+address a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .85rem 1.25rem;
+  background: #131d38d9;
+  border: 1px solid #ffffff40;
+  border-radius: .6rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 550;
+  font-size: .96rem;
+  transition: background .2s, border-color .2s;
+}
+
+address svg {
+  width: 1.2rem;
+  fill: none;
+  stroke: #ffda80;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+a[href]:hover, a:focus-visible {
+  border-color: #ffda80;
+  background: #26345a;
+}
+
+footer {
+  padding: 1.5rem 0;
+  color: #a7b2ce;
+  font-size: .8125rem;
+}
+
+@media (max-width: 640px) {
+  main { padding-bottom: 4rem; }
+  header img { width: 6.5rem; }
+  .moon { right: 8%; top: 6%; }
+  .skyline { height: min(17rem, 32vh); }
+  .label { gap: .5rem; letter-spacing: .11em; }
+  .label::before, .label::after { width: 5vw; }
+  p { max-width: 22rem; margin-inline: auto; }
+  address { flex-direction: column; align-items: center; }
+  address a { width: min(18.5rem, 100%); font-size: .9rem; padding-inline: .5rem; }
+}
